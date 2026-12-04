@@ -1,0 +1,3 @@
+import { compare } from '../../../lib/project';
+import type {Scoring} from '../../../lib/football';
+export async function GET(request:Request){const p=new URL(request.url).searchParams,s=p.get('scoring')||'ppr',a=p.get('a'),b=p.get('b');if(!a||!b||!['ppr','half','standard'].includes(s)||!/^\d+$/.test(a)||!/^\d+$/.test(b))return Response.json({error:'Invalid comparison parameters.'},{status:400});try{return Response.json(await compare(a,b,s as Scoring),{headers:{'Cache-Control':'private, max-age=60'}});}catch(e){const message=e instanceof Error?e.message:'Comparison unavailable';return Response.json({error:message},{status:message.startsWith('Choose')||message.startsWith('Select')?400:503});}}

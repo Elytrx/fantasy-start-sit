@@ -1,0 +1,2 @@
+import { players,state } from '../../../lib/data';
+export async function GET(){try{const [p,s]=await Promise.all([players(),state()]);return Response.json({players:p.data,season:s.data.season,week:s.data.week,sources:[p.meta,s.meta]},{headers:{'Cache-Control':'private, max-age=300'}});}catch(e){return Response.json({error:e instanceof Error?e.message:'Player directory unavailable'},{status:503});}}
